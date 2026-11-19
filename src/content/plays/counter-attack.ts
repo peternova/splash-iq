@@ -1,0 +1,186 @@
+import type { PoolPlay } from '../types';
+import { BOTH_TEAMS, inTheirGoal } from './helpers';
+
+/**
+ * Counter attack after our goalie saves (NZ Flippa Ball Manual: counter
+ * attack lesson, hooking to get free for the goalie's pass, head-up
+ * swimming, safe pass to the side, look for the cross pass before shooting).
+ */
+export const counterAttack: PoolPlay = {
+  id: 'counter-attack',
+  title: 'Counter attack',
+  summary: 'The moment our goalie has the ball, race to the other end. Get there before their team does.',
+  group: 'counter',
+  defaultFollow: 'w3',
+  players: BOTH_TEAMS,
+  keyframes: [
+    {
+      t: 0,
+      pos: {
+        w1: { x: 0.6, y: 9.6 },
+        w2: { x: 2.6, y: 15.2 },
+        w3: { x: 4.5, y: 13 },
+        w4: { x: 6, y: 10 },
+        w5: { x: 4.5, y: 7 },
+        w6: { x: 2.6, y: 4.8 },
+        w7: { x: 1.6, y: 10.8 },
+        b1: { x: 24.4, y: 10 },
+        b2: { x: 3.8, y: 16.2 },
+        b3: { x: 5.8, y: 13.6 },
+        b4: { x: 7.4, y: 10.2 },
+        b5: { x: 5.8, y: 6.4 },
+        b6: { x: 3.8, y: 3.8 },
+        b7: { x: 2.7, y: 10 },
+      },
+      ball: { with: 'b4' },
+    },
+    { t: 0.8, pos: {} },
+    {
+      t: 1.4,
+      pos: { w1: { x: 0.7, y: 9.9 }, b3: { x: 4.4, y: 11.4 }, b5: { x: 4.4, y: 8.6 } },
+      ball: { with: 'w1' },
+    },
+    { t: 2.4, pos: { b3: { x: 3.4, y: 11.4 }, b5: { x: 3.4, y: 8.6 } } },
+    {
+      t: 5.4,
+      pos: {
+        w1: { x: 1, y: 10 },
+        w2: { x: 15.5, y: 14.5 },
+        w3: { x: 12.5, y: 14 },
+        w4: { x: 9, y: 10.5 },
+        w5: { x: 13, y: 5.5 },
+        w6: { x: 10.5, y: 5.5 },
+        w7: { x: 4.5, y: 10.3 },
+        b2: { x: 6.8, y: 16 },
+        b3: { x: 7, y: 12.8 },
+        b4: { x: 10.6, y: 9 },
+        b5: { x: 7, y: 7 },
+        b6: { x: 6.8, y: 4 },
+        b7: { x: 3.8, y: 9.2 },
+      },
+    },
+    {
+      t: 7.4,
+      pos: {
+        w2: { x: 17.5, y: 17 },
+        w3: { x: 11.5, y: 17.2 },
+        w4: { x: 13, y: 10 },
+        w5: { x: 16.5, y: 5 },
+        w6: { x: 15, y: 2.5 },
+        w7: { x: 6.5, y: 10.2 },
+        b2: { x: 8, y: 16.4 },
+        b3: { x: 9.5, y: 13.5 },
+        b4: { x: 12.8, y: 8.4 },
+        b5: { x: 10.5, y: 6.5 },
+        b6: { x: 10, y: 3.2 },
+        b7: { x: 5.5, y: 9 },
+      },
+    },
+    {
+      t: 8.4,
+      pos: {
+        w2: { x: 19, y: 16.4 },
+        w3: { x: 11.8, y: 17.1 },
+        w4: { x: 14.5, y: 10.2 },
+        w5: { x: 18, y: 5.2 },
+        w6: { x: 16, y: 2.6 },
+        b3: { x: 10.2, y: 14 },
+        b4: { x: 14.6, y: 8.6 },
+        b5: { x: 11.8, y: 6.4 },
+      },
+      ball: { with: 'w3' },
+    },
+    {
+      t: 9,
+      pos: {
+        w2: { x: 20, y: 16 },
+        w4: { x: 16, y: 10.5 },
+        w5: { x: 19, y: 5.5 },
+        w6: { x: 17, y: 2.8 },
+        b4: { x: 15.4, y: 9 },
+        b5: { x: 13, y: 6.2 },
+        b6: { x: 12, y: 3 },
+        b3: { x: 11, y: 14.6 },
+        b2: { x: 9.5, y: 16.2 },
+      },
+    },
+    {
+      t: 12,
+      pos: {
+        w2: { x: 21.5, y: 14 },
+        w3: { x: 18, y: 14.5 },
+        w4: { x: 19.5, y: 10 },
+        w5: { x: 21, y: 6.5 },
+        w6: { x: 19, y: 3 },
+        w7: { x: 9.5, y: 10.5 },
+        b2: { x: 13, y: 16 },
+        b3: { x: 15.5, y: 13.2 },
+        b4: { x: 21.6, y: 10.6 },
+        b5: { x: 17, y: 7.4 },
+        b6: { x: 15.5, y: 3.8 },
+        b7: { x: 9, y: 9 },
+      },
+    },
+    { t: 12.9, pos: { w5: { x: 21.5, y: 6.8 }, b4: { x: 22, y: 9.6 } }, ball: { with: 'w5' } },
+    { t: 13.4, pos: {} },
+    { t: 14, pos: { b1: { x: 24.4, y: 9 } }, ball: { at: inTheirGoal(1) } },
+    { t: 15.5, pos: {} },
+  ],
+  steps: [
+    {
+      t0: 0,
+      t1: 2.4,
+      title: 'Our goalie saves it',
+      caption: 'They shoot. Our goalie blocks it and keeps the ball.',
+    },
+    {
+      t0: 2.4,
+      t1: 5.4,
+      title: 'Go!',
+      caption: {
+        all: 'Everybody swims to the other end, fast. Keep your head up so you can see the ball.',
+        flippa: 'Everybody races to the other end, fast. Keep your head up so you can see the ball.',
+      },
+      think: 'Who can our goalie pass to?',
+    },
+    {
+      t0: 5.4,
+      t1: 7.4,
+      title: 'Hook to get free',
+      caption:
+        'White 3 makes a sudden turn towards the side of the pool, away from their defender. That’s called hooking. Now there’s a clear line for a pass.',
+    },
+    {
+      t0: 7.4,
+      t1: 9,
+      title: 'Goalie passes to the side',
+      caption: 'Our goalie passes to White 3 at the side, never across the front of our own goal.',
+    },
+    {
+      t0: 9,
+      t1: 12,
+      title: 'Swim with the ball',
+      caption: {
+        all: 'White 3 swims with the ball, head up. We have more players near their goal than they do.',
+        flippa: 'White 3 swims with the ball (you can’t walk with it), head up. We have more players near their goal than they do.',
+      },
+    },
+    {
+      t0: 12,
+      t1: 15.5,
+      title: 'Pass across, then shoot',
+      caption: 'Their defender is in the middle, so White 5 is free. Pass across to them. Shoot! Goal!',
+    },
+  ],
+  annotations: [
+    { kind: 'run', from: { x: 12.5, y: 14 }, to: { x: 11.5, y: 17.2 }, t0: 5.4, t1: 7.4, team: 'us' },
+    { kind: 'pass', from: { x: 1.7, y: 10.3 }, to: { x: 11.5, y: 17.2 }, t0: 7.4, t1: 8.4 },
+    { kind: 'dribble', from: { x: 12.5, y: 16.8 }, to: { x: 18, y: 14.5 }, t0: 9, t1: 12 },
+    { kind: 'pass', from: { x: 18.7, y: 14.8 }, to: { x: 21.5, y: 6.8 }, t0: 12, t1: 12.9 },
+    { kind: 'pass', from: { x: 22.2, y: 7.1 }, to: { x: 25.2, y: 11 }, t0: 13.4, t1: 14 },
+  ],
+  coachNote:
+    'From the NZ Flippa Ball Manual: hooking is a sudden move at a right angle, away from the defender and towards the side of the pool, to make a clear passing lane from the goalie. The goalie passes to one side, not across the goal, to avoid an own goal. Encourage players to look for a cross pass before shooting.',
+  sources: ['nzwp-flippa-manual'],
+  reviewed: false,
+};
