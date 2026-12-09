@@ -4,7 +4,7 @@
 
 **For:** children aged 7–12, plus their coaches and parents.
 **Games covered:** Flippa Ball, Mini Polo and water polo, with NZ/AU wording. The first club is **Atlantis (Auckland)**, so NZ rules come first.
-**Status:** M0 (research and outline) and M1 are done. See the milestones below.
+**Status:** M0 (research and outline), M1, M2 and M3 are done. See the milestones below.
 
 **Auckland path** (Balmoral School's page about the Atlantis Flippa Ball League):
 - **Flippa Ball:** Years 4–6, a shallow pool, standing on the bottom. Played at Diocesan or Epsom Girls Grammar on Sundays.
@@ -44,22 +44,27 @@ This table drives the design. The app asks **"Which game do you play?"** the fir
 
 Ideas common to all three games come first. Rules and plays that belong to one game are shown only for that game.
 
-### 2.1 The pool (explorer)
-Tap anything to see what it is, with a picture and one or two sentences:
+### 2.1 The pool (explorer) ✅
+Tap anything to see what it is, with a picture and one or two sentences. Built as three layers (Lines, Areas, Around the pool), drawn from each game's pool size, at `#/pool`:
 - goal line, 2 m line (red), 5 m line (red), 6 m line (yellow), halfway (white);
 - the lane-rope colours (red, yellow, green);
 - the goals, the goal area (offside), the 6 m area, the penalty spot;
 - the exclusion corner / re-entry area, the team benches, where the referees and coaches stand.
 
-Flippa Ball shows its simpler pool: shallow, cones for 2 m and halfway.
+Flippa Ball shows its simpler pool: shallow, cones for 2 m and halfway, the 2 m zone across the whole width, "their half" and the team corners.
 
-### 2.2 Rules made simple (cards, each with a tiny animation)
+Not built: the penalty spot (there isn't one: penalties are from anywhere on the 5 m line) and where the referees stand (covered on the Signals page instead).
+
+### 2.2 Rules made simple (cards, each with a tiny animation) ✅
+Built at `#/rules`: 23 cards (18 for Flippa Ball, 18 for Mini Polo, 19 for water polo), each with the rule in one to three short sentences, "If you break it", a tip, the referee signals, links to the pool explorer, "Read it to me", and the rule numbers for grown-ups. Six cards have a short looping clip on the pool: start of play, offside, shoot from their half, corner throw, exclusion and penalty (8 clips, because start of play and exclusion have a Flippa Ball version and a water polo version). Clips play by themselves while on screen; with reduced motion they wait for Play.
 - **All games:** one hand only (except the goalie), ball not under the water, no closed fist, start of play, after a goal, free throw, corner throw, goal throw, neutral throw, offside, minor foul vs major foul, exclusion, playing fair.
 - **Flippa Ball / Mini Polo:** walk without the ball, swim or pass with it (Flippa Ball); no contact; shoot only from the attacking half; no shot straight from a free throw; holding the ball under your elbow is a foul.
 - **Water polo:** treading water (eggbeater), what contact is allowed, shot clock, exclusion and re-entry, 6 on 5, penalty from 5 m, shooting straight from a free throw outside 6 m, 3 major fouls and you're out, goalie privileges.
-- **Referee signals:** our own drawings of the main whistle signals.
+- **Referee signals:** our own drawings of the main whistle signals. ✅ Built at `#/signals`: 20 signals (16 for Flippa Ball and Mini Polo, 18 for water polo) as a simple referee pictogram that moves, with arrows so the still pictures make sense too. From the Flippa Ball Manual (Appendix 6) and World Aquatics (Appendix 2).
 
-### 2.3 Positions
+Not built yet: goal throw as its own card (it's in "Ball out of the pool"), 6 on 5 (a move for M4), and a clip of an exclusion with a countdown.
+
+### 2.3 Positions ✅
 Picker by game:
 - **Flippa Ball, beginners: 2-2-2.** Attackers, midfielders, defenders, goalie.
 - **Flippa Ball, older, and Mini Polo: 3-3.** Centre forward, midfielders, centre back, goalie.
@@ -71,6 +76,16 @@ Each position page has:
 - **Top tip** and **Watch out!**
 - The plays this position appears in.
 - A **"For coaches and parents"** fold-out with more detail.
+
+Built at `#/positions` (and "Find your position" on the home page): 3 team shapes and 12 position pages (7 for Flippa Ball across both shapes, 4 for Mini Polo, 6 for water polo).
+- **Flippa Ball 2-2-2** (the default for Flippa Ball) and **3-3**, switched with "Team shape" and remembered on the device. The pictures follow the manual's diagrams: in the 3-3 there are three in each half, and the centre forward and centre back stay at their own ends, each marking the other team's.
+- **Mini Polo** uses the 3-3, with a note that we haven't got its rules yet.
+- **Water polo, spots 1 to 6:** 1 is the left wing (the goalie's right), round the arc to 5 at right wing, 6 is the centre forward. Pages: wing (1 and 5), driver (2 and 4), point (3, often the centre back in defence, since they're first back), centre forward (6), goalie and utility. A note says the spot numbers aren't cap numbers.
+- **The goalie page** is shared by every team shape, with words for each game.
+- **"We have the ball / They have the ball"** moves the whole team (and the other team, each player marked goal side) between attack and defence, with this position's caps and zones picked out. Tap a cap on the picker to open its page.
+- Every page shows "Draft" and ends with "Every coach does positions a bit differently: ask yours."
+
+Not built: a separate centre back page for water polo (it's on the point's page, with "centre back" and "hole D" as other names), and 5-a-side layouts for junior games with five field players.
 
 ### 2.4 Plays (animated, about 15)
 Shared concepts first. "WP" marks plays for water polo only. ✅ = built.
@@ -140,8 +155,8 @@ Carried over from Hockey IQ: draw a play with caps on the pool, then export, imp
 |---|---|---|
 | **M0** ✅ | Research, `SOURCES.md`, this outline | Name: Splash IQ. Club: Atlantis, Auckland |
 | **M1** ✅ | New repo. Engine reads the game file. Pool drawn for all 3 games. Cap tokens. Kid-friendly look. Read-aloud. 3 plays: spread out, get goal side, counter attack | **Show a child: do they follow it?** |
-| **M2** | Pool explorer, rules cards and referee signals | Check the rules with a coach |
-| **M3** | Positions for each game | Does your child find "their" position? |
+| **M2** ✅ | Pool explorer, rules cards (with clips) and referee signals | **Check the rules with a coach** |
+| **M3** ✅ | Positions for each game | Does your child find "their" position? |
 | **M4** | Plays library (about 15) and words | Spot-check with a coach |
 | **M5** | Quiz: where should I be, foul or not, signals, words | Child tries it on the phone |
 | **M6** | Tactics board with caps, team plays, coach corner | Draw one of the team's real plays |

@@ -8,16 +8,23 @@ animations you can watch, stop and play again. A sister app to
 home screen to use it at the pool with no signal; the app's "Put it on your phone"
 page has the steps).
 
-## What's in it so far (M1)
+## What's in it so far (M1–M3)
 
 - **Pick your game:** Flippa Ball (shallow pool, Years 4–6), Mini Polo (deep pool,
   Years 5–6) or water polo (Year 7 and up). The pool and wording change to match.
+- **Positions:** where each player goes when we have the ball and when they have it, on
+  each game's pool. Flippa Ball has the 2-2-2 (beginners) and 3-3 (older) team shapes,
+  Mini Polo the 3-3, and water polo spots 1 to 6, plus the goalie and utility players.
 - **Three moves:** Spread out, Get goal side, Counter attack. Players are numbered caps
   (white is us, dark blue is them, red caps are goalies).
-- **Read it to me:** captions read aloud by the phone's own voice.
+- **Rules made simple:** about 20 rule cards for each game, some with a short looping clip,
+  plus what happens if you break the rule and the referee's signal.
+- **The pool:** tap a line or an area to see what it's for.
+- **Referee signals:** a referee pictogram that acts out each signal.
+- **Read it to me:** captions and cards read aloud by the phone's own voice.
 - **Works offline** once it has been opened with signal.
 
-See `docs/content-outline.md` for the plan (M2–M6: rules, positions, quiz, tactics board).
+See `docs/content-outline.md` for the plan (M4–M6: more moves and words, quiz, tactics board).
 
 ## Run it
 
@@ -29,7 +36,7 @@ npm run dev          # then open the printed http://localhost:5173 link
 ## Check it
 
 ```bash
-npm test             # engine, pool fitting and play checks
+npm test             # engine, pool fitting, plays, clips, rules, signals, pool and positions checks
 npm run build        # type-check + production build into dist/
 npm run preview      # serve dist/ to try the offline app locally
 ```
@@ -46,15 +53,22 @@ npm run preview      # serve dist/ to try the offline app locally
 - `src/engine/`: the animation engine (keyframes → smooth movement, playback, viewer, caps)
 - `src/content/plays/`: one file per move (keyframes, step captions, sources); captions can
   have different words for each game
+- `src/content/rules.ts`, `clips/`, `signals.ts`, `pool-features.ts`: the rules cards, their
+  clips, the referee signals and the pool explorer's lines and areas
+- `src/content/positions.ts`: the team shapes (where each spot is in attack and defence,
+  and its zone) and the position pages' words
+- `src/positions/board.ts`: works out everyone's place on a game's pool, partway between
+  attack and defence, for the moving picture and the tests
+- `src/referee/`: the referee pictogram, posed by joint angles
 - `src/lib/speech.ts`: read aloud (on-device voices first, so it works offline)
-- `src/features/`: the pages (home and game picker, moves, install)
+- `src/features/`: the pages (home and game picker, positions, moves, rules, pool, signals, install)
 - `public/`: the icon (`favicon.svg`; the PNGs are rendered from it)
 - `.github/workflows/deploy.yml`: tests, builds and publishes to GitHub Pages on every push to `master`
 
 ## Privacy
 
 Nothing is sent anywhere: no accounts, no tracking. The game you pick and the read-aloud
-setting are kept on the device. Moves use cap numbers, never children's names.
+setting (and, for Flippa Ball, the team shape you last looked at) are kept on the device. Moves use cap numbers, never children's names.
 
 ## Offline app and publishing
 

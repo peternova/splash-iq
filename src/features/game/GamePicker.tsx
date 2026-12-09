@@ -1,6 +1,7 @@
 import { GAMES } from '../../games/games';
 import type { GameId } from '../../games/types';
 import { Pool } from '../../pool/Pool';
+import { clearShownGame } from './GameSwitch';
 
 /** Three big cards: Flippa Ball, Mini Polo, water polo, each with its pool. */
 export function GamePicker({ current, onPick }: { current?: GameId; onPick: (id: GameId) => void }) {
@@ -12,7 +13,10 @@ export function GamePicker({ current, onPick }: { current?: GameId; onPick: (id:
             type="button"
             className={g.id === current ? 'game-card game-card--on' : 'game-card'}
             aria-pressed={g.id === current}
-            onClick={() => onPick(g.id)}
+            onClick={() => {
+              clearShownGame();
+              onPick(g.id);
+            }}
           >
             <span className="game-card__pool" aria-hidden="true">
               <Pool pool={g.pool} orientation="landscape" />

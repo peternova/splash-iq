@@ -1,10 +1,19 @@
 import { playById } from './content/plays';
+import { poolFeatureById } from './content/pool-features';
+import { positionById } from './content/positions';
+import { ruleById } from './content/rules';
 import { GamePage } from './features/game/GamePage';
 import { Home } from './features/home/Home';
 import { InstallPage } from './features/install/InstallPage';
 import { PwaStatus } from './features/install/PwaStatus';
 import { PlayPage } from './features/plays/PlayPage';
 import { PlaysList } from './features/plays/PlaysList';
+import { PoolExplorer } from './features/pool/PoolExplorer';
+import { PositionPage } from './features/positions/PositionPage';
+import { PositionsPage } from './features/positions/PositionsPage';
+import { RulePage } from './features/rules/RulePage';
+import { RulesList } from './features/rules/RulesList';
+import { SignalsPage, knownSignal } from './features/signals/SignalsPage';
 import { useGame } from './games/useGame';
 import { href, useHashPath } from './lib/router';
 
@@ -23,10 +32,28 @@ function Route({ parts }: { parts: string[] }) {
   const [section, id] = parts;
   if (!section) return <Home />;
   if (section === 'game') return <GamePage />;
+  if (section === 'positions' && !id) return <PositionsPage />;
+  if (section === 'positions' && id) {
+    const position = positionById(id);
+    return position ? <PositionPage key={position.id} position={position} /> : <NotFound />;
+  }
   if (section === 'plays' && !id) return <PlaysList />;
   if (section === 'plays' && id) {
     const play = playById(id);
     return play ? <PlayPage key={play.id} play={play} /> : <NotFound />;
+  }
+  if (section === 'rules' && !id) return <RulesList />;
+  if (section === 'rules' && id) {
+    const rule = ruleById(id);
+    return rule ? <RulePage key={rule.id} rule={rule} /> : <NotFound />;
+  }
+  if (section === 'pool') {
+    if (id && !poolFeatureById(id)) return <NotFound />;
+    return <PoolExplorer initial={id} />;
+  }
+  if (section === 'signals') {
+    if (id && !knownSignal(id)) return <NotFound />;
+    return <SignalsPage initial={id} />;
   }
   if (section === 'install') return <InstallPage />;
   return <NotFound />;
@@ -34,12 +61,17 @@ function Route({ parts }: { parts: string[] }) {
 
 const NAV = [
   { section: '', label: 'Home' },
+  { section: 'positions', label: 'Positions' },
   { section: 'plays', label: 'Moves' },
+  { section: 'rules', label: 'Rules' },
 ];
+
+/** The Rules tab covers the rules, the pool and the signals. */
+const RULES_SECTIONS = ['rules', 'pool', 'signals'];
 
 export function App() {
   const parts = useHashPath();
-  const current = parts[0] ?? '';
+  const current = RULES_SECTIONS.includes(parts[0] ?? '') ? 'rules' : (parts[0] ?? '');
   const [game] = useGame();
   return (
     <>
@@ -63,7 +95,17 @@ export function App() {
             </a>
           ))}
           <a className="game-chip" href={href('game')} aria-current={current === 'game' ? 'page' : undefined}>
-            {game ? game.name : 'Pick a game'}
+            {game ? (
+              <>
+                <span className="game-chip__long">{game.name}</span>
+                <span className="game-chip__short">{game.short}</span>
+              </>
+            ) : (
+              <>
+                <span className="game-chip__long">Pick a game</span>
+                <span className="game-chip__short">Game</span>
+              </>
+            )}
             <span className="game-chip__arrow" aria-hidden="true">
               ▾
             </span>

@@ -36,6 +36,8 @@ export interface Pool {
 export interface Game {
   id: GameId;
   name: string;
+  /** A shorter name for small screens, e.g. "Flippa". */
+  short: string;
   /** Who plays it, e.g. "Years 4–6". */
   who: string;
   /** One short line for the picker. */

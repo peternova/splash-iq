@@ -24,6 +24,7 @@ export const GAMES: Game[] = [
   {
     id: 'flippa',
     name: 'Flippa Ball',
+    short: 'Flippa',
     who: 'Years 4–6',
     blurb: 'Shallow pool. You can stand on the bottom.',
     // NZ Water Polo Flippa Ball Manual: 15–20 m × 10 m, about 1 m deep,
@@ -44,6 +45,7 @@ export const GAMES: Game[] = [
   {
     id: 'mini',
     name: 'Mini Polo',
+    short: 'Mini',
     who: 'Years 5–6',
     blurb: 'Deep pool. You tread water the whole game.',
     // Not yet checked: assumed to be Flippa Ball's pool and rules in deep
@@ -64,6 +66,7 @@ export const GAMES: Game[] = [
   {
     id: 'polo',
     name: 'Water polo',
+    short: 'Polo',
     who: 'Year 7 and up',
     blurb: 'Full pool, deep water, all the rules.',
     pool: REFERENCE_POOL,
@@ -77,3 +80,8 @@ export function gameById(id: string | null | undefined): Game | undefined {
 }
 
 export const GAME_IDS: GameId[] = GAMES.map((g) => g.id);
+
+/** The game's name in the middle of a sentence: "the rules of water polo", but "of Flippa Ball". */
+export function nameInSentence(g: Game): string {
+  return g.id === 'polo' ? g.name.toLowerCase() : g.name;
+}

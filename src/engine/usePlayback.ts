@@ -16,10 +16,10 @@ export interface Playback extends PlaybackState {
   setPauseAfterEachStep: (v: boolean) => void;
 }
 
-export function usePlayback(duration: number, steps: Step[], initialSpeed = 0.75): Playback {
+export function usePlayback(duration: number, steps: Step[], initialSpeed = 0.75, initialPause = true): Playback {
   const [state, setState] = useState<PlaybackState>({ t: 0, playing: false, pausedAtStep: null });
   const [speed, setSpeed] = useState(initialSpeed);
-  const [pauseAfterEachStep, setPauseAfterEachStep] = useState(true);
+  const [pauseAfterEachStep, setPauseAfterEachStep] = useState(initialPause);
 
   // Keep the latest options in a ref so the animation loop never restarts.
   const opts = useRef({ duration, steps, speed, pauseAfterEachStep });

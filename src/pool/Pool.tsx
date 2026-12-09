@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Pool as PoolSpec } from '../games/types';
-import { groupTransform, viewBox, type Orientation } from './coords';
+import { groupTransform, viewBox, type Orientation, type PoolPart } from './coords';
 
 const GOAL_DEPTH = 0.55;
 const ROPE = 0.26;
@@ -171,15 +171,19 @@ export interface PoolProps {
   /** Layers drawn in screen coordinates (players, ball, labels). */
   children?: ReactNode;
   ariaLabel?: string;
+  /** Show the whole pool, or just the half we attack. */
+  part?: PoolPart;
+  /** Extra class on the <svg>. */
+  className?: string;
 }
 
-export function Pool({ pool, orientation, underlay, children, ariaLabel }: PoolProps) {
+export function Pool({ pool, orientation, underlay, children, ariaLabel, part = 'all', className }: PoolProps) {
   const L = pool.length;
   const W = pool.width;
   return (
     <svg
-      className={`pool pool--${orientation}`}
-      viewBox={viewBox(orientation, pool)}
+      className={`pool pool--${orientation}${className ? ` ${className}` : ''}`}
+      viewBox={viewBox(orientation, pool, part)}
       role="img"
       aria-label={ariaLabel ?? 'Pool'}
     >

@@ -44,6 +44,18 @@ export const SOURCES: Source[] = [
     tier: 'local',
   },
   {
+    id: 'wiki-water-polo',
+    title: 'Wikipedia: Water polo (positions)',
+    url: 'https://en.wikipedia.org/wiki/Water_polo#Positions',
+    tier: 'coaching',
+  },
+  {
+    id: 'swimoutlet-positions',
+    title: 'SwimOutlet: Understanding water polo positions',
+    url: 'https://www.swimoutlet.com/guides/understanding-water-polo-positions',
+    tier: 'coaching',
+  },
+  {
     id: 'nzwp-leagues',
     title: 'NZ Water Polo: Flippa Ball leagues',
     url: 'https://nzwaterpolo.org.nz/flippa-ball-leagues',

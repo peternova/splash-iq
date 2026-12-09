@@ -177,6 +177,10 @@ h2 {
 
 .nav {
   display: flex;
+  /* On the very smallest phones the links wrap rather than run off the screen. */
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
   gap: 4px;
 }
 
@@ -994,7 +998,41 @@ button.chip.chip--on {
   }
 }
 
-/* Phones: just the ball as the home link, so the game chip fits. */
+/* Phones: just the ball as the home link, and the game's short name, so everything fits. */
+.game-chip__short {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .game-chip__long {
+    display: none;
+  }
+  .game-chip__short {
+    display: inline;
+  }
+  .nav a {
+    padding: 6px 6px;
+    font-size: 0.95rem;
+  }
+  .nav a.game-chip {
+    margin-left: 4px;
+    padding: 4px 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .topbar {
+    padding: 8px 8px;
+  }
+  .nav a {
+    padding: 6px 4px;
+    font-size: 0.9rem;
+  }
+  .game-chip__arrow {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   .brand__name {
     position: absolute;
@@ -1117,4 +1155,787 @@ button.chip.chip--on {
 .grown-ups {
   margin-top: 28px;
   font-size: 0.95rem;
+}
+
+/* ---------- Rules, pool and signals (M2) ---------- */
+
+:root {
+  /* Picked-out part of the pool: magenta stands out against every pool colour. */
+  --hl: #ff3fc8;
+  --hl-fill: rgba(255, 63, 200, 0.38);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 16px;
+  border-bottom: 2px solid var(--border);
+  overflow-x: auto;
+}
+
+.tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 16px;
+  margin-bottom: -2px;
+  border-bottom: 4px solid transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tabs__tab[aria-current='page'] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+a.chip {
+  color: var(--accent);
+}
+
+.read-aloud {
+  margin-top: 12px;
+}
+
+.note--unsure {
+  background: var(--draft-bg);
+  color: var(--draft-text);
+  border-color: transparent;
+}
+
+.ask-coach {
+  font-weight: 600;
+}
+
+.card--learn .card__title,
+.card--rule .card__title {
+  font-size: 1.15rem;
+}
+
+/* Rule card */
+
+.rule-card {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+}
+
+.card__watch {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.rule-card__rule {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.rule-card__points {
+  margin: 12px 0 0;
+  padding-left: 1.2em;
+  font-size: 1.1rem;
+}
+
+.rule-card__points li + li {
+  margin-top: 6px;
+}
+
+.rule-card__box {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.rule-card__box--ifnot {
+  background: var(--bad-bg);
+}
+
+.rule-card__box--tip {
+  background: var(--good-bg);
+}
+
+@media (min-width: 980px) {
+  .rule-card--clip {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Looping clip on a rule card */
+
+.clip {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.clip__stage {
+  /* Never taller than the screen leaves room for: --aspect is width / height. */
+  width: min(100%, max(240px, calc((100vh - 230px) * var(--aspect, 1.4))));
+  width: min(100%, max(240px, calc((100svh - 230px) * var(--aspect, 1.4))));
+  margin: 0 auto;
+}
+
+.clip__caption {
+  display: block;
+  font-size: 1.02rem;
+  min-height: 5.6em;
+}
+
+.clip__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.clip__dots {
+  list-style: none;
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+.clip__dot button {
+  width: 32px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.clip__dot button::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.clip__dot--on button::before {
+  background: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+
+.clip__direction,
+.explorer__direction {
+  justify-self: end;
+  margin-bottom: -4px;
+  font-weight: 700;
+}
+
+.clip__bar .btn {
+  white-space: nowrap;
+}
+
+.clip__think {
+  display: block;
+  margin-top: 8px;
+}
+
+/* Pool explorer */
+
+.explorer {
+  display: grid;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.explorer__pool {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.explorer__info {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 8px 16px 16px;
+}
+
+.explorer__info h2 {
+  margin: 0.3em 0 0.2em;
+  font-size: 1.4rem;
+}
+
+.explorer__info h3 {
+  font-size: 1rem;
+  margin: 1em 0 0.4em;
+}
+
+.explorer__what {
+  font-size: 1.1rem;
+  margin: 0.3em 0 0;
+}
+
+.aka {
+  margin: 0 0 6px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.bullets {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.bullets li + li {
+  margin-top: 6px;
+}
+
+@media (min-width: 980px) {
+  .explorer {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+  }
+}
+
+.pf {
+  cursor: pointer;
+}
+
+.pf-overlay,
+.pf-overlay * {
+  pointer-events: none !important;
+}
+
+.pf__hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1;
+  pointer-events: stroke;
+}
+
+.pf--line .pf__shape {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 0.35;
+  stroke-linecap: round;
+  pointer-events: stroke;
+}
+
+.pf--area .pf__shape {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 0.08;
+  stroke-dasharray: 0.4 0.3;
+  pointer-events: all;
+}
+
+.pf--mark .pf__shape {
+  fill: rgba(255, 255, 255, 0.6);
+  stroke: rgba(16, 37, 58, 0.55);
+  stroke-width: 0.08;
+  pointer-events: all;
+}
+
+.pf--on.pf--line .pf__shape {
+  stroke: var(--hl);
+}
+
+.pf--on.pf--area .pf__shape,
+.pf--on.pf--mark .pf__shape {
+  fill: var(--hl-fill);
+  stroke: var(--hl);
+  stroke-width: 0.18;
+  stroke-dasharray: none;
+}
+
+.pf-overlay .pf--on .pf__shape {
+  animation: pf-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pf-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (hover: hover) {
+  .pf--line:hover .pf__shape {
+    stroke: rgba(255, 63, 200, 0.5);
+  }
+  .pf--area:hover .pf__shape,
+  .pf--mark:hover .pf__shape {
+    fill: rgba(255, 63, 200, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-overlay .pf--on .pf__shape {
+    animation: none;
+  }
+}
+
+/* Referee signals */
+
+.referee {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--text);
+}
+
+.referee__outline {
+  flood-color: var(--fig-bg, var(--surface));
+}
+
+.referee__hint {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 5 4;
+  opacity: 0.85;
+}
+
+.referee__arrowhead {
+  fill: var(--accent);
+}
+
+.referee__ground {
+  stroke: var(--border);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.referee__whistle rect {
+  fill: var(--ball);
+  stroke: var(--ball-edge);
+  stroke-width: 1.2;
+}
+
+.referee__whistle path {
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.referee__ball {
+  fill: var(--ball);
+  stroke: var(--ball-edge);
+  stroke-width: 1.4;
+}
+
+.signals {
+  display: grid;
+  gap: 16px;
+}
+
+.signal-show {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    'fig head'
+    'more more';
+  gap: 4px 14px;
+  align-items: start;
+  padding: 12px 16px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  scroll-margin-top: 80px;
+}
+
+.signal-show__fig {
+  --fig-bg: var(--surface-2);
+  grid-area: fig;
+  max-width: 220px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.signal-show__head {
+  grid-area: head;
+}
+
+.signal-show__more {
+  grid-area: more;
+}
+
+.signal-show__head h2 {
+  margin: 0.2em 0 0.2em;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.signal-show__more h3 {
+  font-size: 1rem;
+  margin: 1em 0 0.4em;
+}
+
+.signal-show__means {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0.2em 0 0.4em;
+}
+
+.signals__group {
+  margin-top: 1.4em;
+}
+
+.signal-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+
+.signal-tile {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  padding: 6px 6px 10px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.signal-tile:hover {
+  border-color: var(--accent);
+}
+
+.signal-tile--on {
+  --fig-bg: var(--note-bg);
+  border-color: var(--accent);
+  background: var(--note-bg);
+}
+
+.signal-tile__fig {
+  display: block;
+  width: 84px;
+}
+
+.signal-tile__name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.signal-grid--small {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 160px));
+}
+
+@media (min-width: 980px) {
+  .signals {
+    grid-template-columns: 400px minmax(0, 1fr);
+    align-items: start;
+  }
+  .signal-show {
+    position: sticky;
+    top: 84px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'fig'
+      'head'
+      'more';
+  }
+  .signal-show__fig {
+    justify-self: center;
+  }
+  .signal-show__fig {
+    width: 220px;
+  }
+  .signals__group:first-child {
+    margin-top: 0;
+  }
+}
+
+/* Back / next */
+
+.prev-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.prev-next__link {
+  display: grid;
+  max-width: 48%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.prev-next__link--next {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* ---------- Positions (M3) ---------- */
+
+.side-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.side-switch__btn {
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.side-switch__btn::before {
+  /* A little cap in each team's colour. */
+  content: '';
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: -0.05em;
+  border: 2px solid var(--us-text);
+  background: var(--us);
+}
+
+.side-switch__btn--defend::before {
+  background: var(--them);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 1px var(--them);
+}
+
+.side-switch__btn[aria-pressed='true'] {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.formation {
+  display: grid;
+  gap: 8px;
+}
+
+.formation__zone {
+  fill: var(--hl-fill);
+  stroke: var(--hl);
+  stroke-width: 0.14;
+  animation: pf-pulse 1.6s ease-in-out infinite;
+}
+
+.formation__them .token {
+  opacity: 0.92;
+}
+
+.formation__pick {
+  cursor: pointer;
+}
+
+.formation__hit {
+  fill: transparent;
+}
+
+@media (hover: hover) {
+  .formation__pick:hover .token__body {
+    stroke: var(--hl);
+  }
+}
+
+.positions {
+  display: grid;
+  gap: 16px;
+}
+
+.positions__board {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.positions__blurb,
+.positions__note {
+  margin: 0;
+}
+
+.positions__list h2 {
+  margin-top: 0;
+}
+
+.position-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.position-list--home {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.position-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.position-card:hover {
+  border-color: var(--accent);
+}
+
+.position-card__words {
+  display: grid;
+  gap: 2px;
+}
+
+.cap-icon {
+  flex: none;
+  overflow: visible;
+}
+
+.home__more {
+  margin: 10px 0 0;
+}
+
+.position-layout {
+  display: grid;
+  gap: 16px;
+}
+
+.position-layout__board {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.position-where {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--hl);
+  font-size: 1.1rem;
+}
+
+.position-layout__words {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.position-layout__words .read-aloud {
+  justify-self: start;
+}
+
+.position-layout__words .rule-card__box {
+  margin: 0;
+}
+
+.jobs {
+  display: grid;
+  gap: 12px;
+}
+
+.jobs__col {
+  padding: 2px 16px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+}
+
+.jobs__col--on {
+  border-color: var(--accent);
+}
+
+.jobs__col h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.jobs__show {
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jobs__col--on .jobs__show {
+  color: var(--accent);
+}
+
+@media (min-width: 980px) {
+  .positions {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+  }
+  .position-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 380px) {
+  .side-switch__btn::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formation__zone {
+    animation: none;
+  }
 }

@@ -15,15 +15,23 @@ export type Orientation = 'landscape' | 'portrait';
 /** Pool deck shown around the water: room for the goals and the re-entry areas. */
 export const MARGIN = 1.6;
 
+/** How much of the pool to show: all of it, or just the half we attack. */
+export type PoolPart = 'all' | 'attack';
+
+/** How far past halfway the "attack" view starts, in metres. */
+const PAST_HALFWAY = 0.6;
+
 /** Visible rectangle in SVG screen coordinates. */
-export function viewRect(o: Orientation, f: Field): { x: number; y: number; w: number; h: number } {
+export function viewRect(o: Orientation, f: Field, part: PoolPart = 'all'): { x: number; y: number; w: number; h: number } {
+  const along = part === 'attack' ? f.length / 2 + PAST_HALFWAY + MARGIN : f.length + 2 * MARGIN;
+  const start = part === 'attack' ? f.length / 2 - PAST_HALFWAY : -MARGIN;
   return o === 'landscape'
-    ? { x: -MARGIN, y: -MARGIN, w: f.length + 2 * MARGIN, h: f.width + 2 * MARGIN }
-    : { x: -MARGIN, y: -MARGIN, w: f.width + 2 * MARGIN, h: f.length + 2 * MARGIN };
+    ? { x: start, y: -MARGIN, w: along, h: f.width + 2 * MARGIN }
+    : { x: -MARGIN, y: -MARGIN, w: f.width + 2 * MARGIN, h: along };
 }
 
-export function viewBox(o: Orientation, f: Field): string {
-  const r = viewRect(o, f);
+export function viewBox(o: Orientation, f: Field, part: PoolPart = 'all'): string {
+  const r = viewRect(o, f, part);
   return `${r.x} ${r.y} ${r.w} ${r.h}`;
 }
 

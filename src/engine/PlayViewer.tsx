@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Pool as PoolSpec } from '../games/types';
 import { useSetting } from '../lib/settings';
+import { SpeakerIcon } from '../lib/ReadAloud';
 import { canSpeak, speak, stopSpeaking } from '../lib/speech';
 import { useAutoOrientation, useMediaQuery, usePrefersReducedMotion } from '../lib/useMedia';
 import { AttackDirection, Pool } from '../pool/Pool';
@@ -155,10 +156,7 @@ export function PlayViewer({ play, pool, firstIsStart = false }: { play: Play; p
             className="btn btn--small caption__read"
             onClick={() => speak(thinkStep?.think && !pb.playing ? `${stepText} ${thinkStep.think}` : stepText)}
           >
-            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 9h4l5-4v14l-5-4H4z" />
-              <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" />
-            </svg>
+            <SpeakerIcon />
             Read it to me
           </button>
         ) : null}

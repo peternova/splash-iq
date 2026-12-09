@@ -1,7 +1,7 @@
 import { GROUP_LABEL, GROUP_ORDER, playsFor } from '../../content/plays';
 import { words } from '../../games/mapping';
 import { useGame } from '../../games/useGame';
-import { GAMES } from '../../games/games';
+import { GAMES, nameInSentence } from '../../games/games';
 import { href } from '../../lib/router';
 
 export function PlaysList() {
@@ -13,7 +13,7 @@ export function PlaysList() {
       <header className="page__header">
         <h1>Moves</h1>
         <p className="lede">
-          Shown in a {game.name} pool. <a href={href('game')}>Change game</a>
+          Shown in a {nameInSentence(game)} pool. <a href={href('game')}>Change game</a>
         </p>
       </header>
       {GROUP_ORDER.map((g) => {

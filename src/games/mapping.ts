@@ -1,5 +1,5 @@
 import type { Annotation, BallState, Keyframe, Play, Vec } from '../engine/types';
-import type { PoolPlay, Words } from '../content/types';
+import type { PoolAnimation, PoolAnnotation, PoolPlay, Words } from '../content/types';
 import { REFERENCE_POOL } from './games';
 import type { Game, GameId, Pool } from './types';
 
@@ -31,8 +31,9 @@ export function mapVec(v: Vec, to: Pool): Vec {
 export function words(w: Words, game: GameId): string;
 export function words(w: Words | undefined, game: GameId): string | undefined;
 export function words(w: Words | undefined, game: GameId): string | undefined {
-  if (w === undefined || typeof w === 'string') return w;
-  return w[game] ?? w.all;
+  const s = w === undefined || typeof w === 'string' ? w : (w[game] ?? w.all);
+  // Keep "2 m" together, so it never breaks across two lines.
+  return s?.replace(/(\d) m\b/g, '$1\u00a0m');
 }
 
 function mapBall(b: BallState, to: Pool): BallState {
@@ -47,7 +48,8 @@ function mapKeyframe(k: Keyframe, to: Pool): Keyframe {
   };
 }
 
-function mapAnnotation(a: Annotation, to: Pool): Annotation {
+function mapAnnotation(withGames: PoolAnnotation, to: Pool): Annotation {
+  const { games: _games, ...a } = withGames;
   if (a.kind === 'zone') {
     return {
       ...a,
@@ -58,18 +60,23 @@ function mapAnnotation(a: Annotation, to: Pool): Annotation {
   return { ...a, from: mapVec(a.from, to), to: mapVec(a.to, to) };
 }
 
-export function playsInGame(p: PoolPlay, game: GameId): boolean {
-  return !p.games || p.games.includes(game);
+/** True when something (a play, clip, rule, place) is for this game. */
+export function inGame(x: { games?: GameId[] }, game: GameId): boolean {
+  return !x.games || x.games.includes(game);
 }
 
-/** The play on this game's pool, with this game's words. */
-export function toGame(p: PoolPlay, game: Game): Play {
+export function playsInGame(p: PoolPlay, game: GameId): boolean {
+  return inGame(p, game);
+}
+
+/** The play (or clip) on this game's pool, with this game's words. */
+export function toGame(p: PoolAnimation & Partial<Pick<PoolPlay, 'summary' | 'group' | 'sources' | 'reviewed'>>, game: Game): Play {
   const pool = game.pool;
   return {
     id: p.id,
     title: p.title,
-    summary: words(p.summary, game.id),
-    category: p.group,
+    summary: words(p.summary, game.id) ?? '',
+    category: p.group ?? 'rule',
     defaultFollow: p.defaultFollow,
     players: p.players,
     keyframes: p.keyframes.map((k) => mapKeyframe(k, pool)),
@@ -80,8 +87,8 @@ export function toGame(p: PoolPlay, game: Game): Play {
       caption: words(s.caption, game.id),
       ...(s.think ? { think: words(s.think, game.id) } : {}),
     })),
-    annotations: p.annotations?.map((a) => mapAnnotation(a, pool)),
-    sources: p.sources,
-    reviewed: p.reviewed,
+    annotations: p.annotations?.filter((a) => inGame(a, game.id)).map((a) => mapAnnotation(a, pool)),
+    sources: p.sources ?? [],
+    reviewed: p.reviewed ?? false,
   };
 }
